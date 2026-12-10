@@ -1,1 +1,1054 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoja de Corte Verde - E.S. 10663</title>
+  <style>
+    :root {
+      --verde-bosque: #064e3b;
+      --verde-oscuro: #065f46;
+      --verde-principal: #059669;
+      --verde-claro: #10b981;
+      --verde-menta: #a7f3d0;
+      --verde-suave: #ecfdf5;
+      --fondo: #e6f4ec;
+      --tarjeta: #f7fcf9;
+      --texto: #064e3b;
+      --texto-sec: #14532d;
+      --borde: #86efac;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--fondo);
+      color: var(--texto);
+      padding-bottom: 105px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--verde-principal), var(--verde-bosque));
+      color: #f0fdf4;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.22);
+      border: 1px solid #34d399;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.15rem; text-align: center; letter-spacing: 0.4px; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .meta-grid input, .meta-grid select {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #f0fdf4;
+      color: var(--verde-bosque);
+    }
+
+    /* PANEL DE VOZ EN VERDE OSCURO / ESMERALDA */
+    .voz-panel {
+      background: linear-gradient(160deg, #064e3b, #022c22);
+      color: #ecfdf5;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.25);
+      border: 1px solid #10b981;
+    }
+    .modo-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-modo {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid #34d399;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: #065f46;
+      color: #a7f3d0;
+    }
+    .btn-modo.activo-entrada {
+      background: #047857;
+      color: #ffffff;
+      border-color: #6ee7b7;
+      box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.25);
+    }
+    .btn-modo.activo-final {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #bbf7d0;
+      box-shadow: 0 0 0 2px rgba(187, 247, 208, 0.3);
+    }
+    .btn-mic {
+      width: 100%;
+      background: #10b981;
+      color: #022c22;
+      border: 1px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-mic.escuchando {
+      background: #4ade80;
+      color: #052e16;
+      animation: pulsoVerde 1.2s infinite;
+    }
+    @keyframes pulsoVerde {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+      70% { box-shadow: 0 0 0 12px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .voz-log {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #d1fae5;
+      background: #043927;
+      padding: 8px;
+      border-radius: 8px;
+      min-height: 36px;
+      border: 1px solid #059669;
+    }
+    .voz-ayuda {
+      font-size: 0.74rem;
+      color: #6ee7b7;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .card {
+      background: var(--tarjeta);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 5px rgba(5, 150, 105, 0.09);
+      border: 1px solid var(--borde);
+    }
+    .card-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--verde-bosque);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #bbf7d0;
+      padding-bottom: 6px;
+    }
+    .badge-magna { background: #15803d; color: #f0fdf4; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; }
+    .badge-premium { background: #047857; color: #ecfdf5; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; }
+    .badge-diesel { background: #064e3b; color: #a7f3d0; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; }
+
+    .pos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .pos-table th {
+      text-align: center;
+      color: var(--verde-principal);
+      font-weight: 700;
+      padding-bottom: 4px;
+    }
+    .pos-table td { padding: 3px; }
+    .pos-table input {
+      width: 100%;
+      padding: 7px 5px;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      text-align: right;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--verde-bosque);
+      font-weight: 600;
+    }
+    input.resaltado {
+      border: 2px solid #059669 !important;
+      background: #bbf7d0 !important;
+    }
+    .pos-total {
+      font-weight: 800;
+      text-align: right;
+      color: var(--verde-principal);
+      min-width: 48px;
+    }
+    .fila-form {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .fila-form label { font-size: 0.88rem; flex: 1; color: var(--texto-sec); font-weight: 600; }
+    .fila-form input {
+      width: 130px;
+      padding: 7px 8px;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      text-align: right;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--verde-bosque);
+    }
+
+    /* CONCEPTOS POR NOMBRE EN VERDE */
+    .concepto-box {
+      background: var(--verde-suave);
+      border: 1px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .concepto-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--verde-bosque);
+    }
+    .concepto-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .concepto-row input {
+      flex: 1;
+      padding: 7px 8px;
+      border: 1px solid #6ee7b7;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      text-align: right;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--verde-bosque);
+    }
+    .btn-sumar {
+      background: var(--verde-principal);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-quitar-ult {
+      background: #d1fae5;
+      color: var(--verde-bosque);
+      border: 1px solid #34d399;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 20px;
+    }
+    .chip-item {
+      background: #d1fae5;
+      border: 1px solid #34d399;
+      color: #064e3b;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip-item button {
+      background: none;
+      border: none;
+      color: #047857;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+    .nuevo-concepto-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #6ee7b7;
+    }
+    .nuevo-concepto-bar input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #ffffff;
+      color: var(--verde-bosque);
+    }
+    .btn-crear-concepto {
+      background: var(--verde-bosque);
+      color: #ecfdf5;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .precio-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .precio-box div {
+      background: var(--verde-suave);
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #86efac;
+      text-align: center;
+    }
+    .precio-box span { display: block; font-size: 0.72rem; color: var(--verde-principal); font-weight: 800; }
+    .precio-box input {
+      width: 100%;
+      border: 1px solid #6ee7b7;
+      border-radius: 5px;
+      padding: 4px;
+      text-align: center;
+      font-weight: 800;
+      margin-top: 3px;
+      background: #ffffff;
+      color: var(--verde-bosque);
+    }
+    .resumen-linea {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #a7f3d0;
+      font-size: 0.92rem;
+    }
+    .resumen-linea strong { font-size: 1rem; color: var(--verde-bosque); }
+
+    /* ESTADOS DE CUADRE EN VERDES */
+    .estado-cuadre {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .cuadre-ok { background: #bbf7d0; color: #052e16; border: 1px solid #22c55e; }
+    .cuadre-centavos { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+    .cuadre-error { background: #064e3b; color: #a7f3d0; border: 2px solid #34d399; }
+
+    .btn-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #dcfce7;
+      border-top: 1px solid #6ee7b7;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 -2px 10px rgba(6, 78, 59, 0.14);
+    }
+    .btn-bar button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-limpiar { background: #a7f3d0; color: #064e3b; border: 1px solid #34d399; }
+    .btn-leer { background: #064e3b; color: #ecfdf5; }
+    .btn-copiar { background: #059669; color: #ffffff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HOJA DE CORTE · E.S. 10663</h1>
+  <div class="meta-grid">
+    <select id="isla" onchange="guardarEstado()">
+      <option value="A">Isla A</option>
+      <option value="B" selected>Isla B</option>
+      <option value="C">Isla C</option>
+    </select>
+    <select id="turno" onchange="guardarEstado()">
+      <option value="I">Turno I</option>
+      <option value="II">Turno II</option>
+      <option value="III" selected>Turno III</option>
+    </select>
+    <input type="date" id="fecha" onchange="guardarEstado()" />
+  </div>
+</header>
+
+<!-- PANEL DE VOZ -->
+<div class="voz-panel">
+  <div class="modo-selector">
+    <button id="btnModoEntrada" class="btn-modo activo-entrada" onclick="setModoDictado('entrada')">
+      1️⃣ Dictado Entrada
+    </button>
+    <button id="btnModoFinal" class="btn-modo" onclick="setModoDictado('final')">
+      2️⃣ Dictado Final + Resta
+    </button>
+  </div>
+
+  <button id="btnMic" class="btn-mic" onclick="alternarVoz()">
+    🎙️ Iniciar Dictado
+  </button>
+
+  <div class="voz-log" id="vozLog">
+    Dicta por nombre: <b>"Bancomer 500"</b>, <b>"Ticket card 100"</b> (×2), <b>"Inbursa 300"</b>, <b>"Smart 1200"</b>...
+  </div>
+  <div class="voz-ayuda">
+    <b>Por nombre:</b> "Bancomer 500" · "Ticket card 100" (×2) · "Inbursa 350" · "Smart 1200" · <b>Lecturas:</b> "Magna posición 1 628273.9" · <b>Cierre:</b> "Resultado final"
+  </div>
+</div>
+
+<!-- PRECIOS DEL DÍA -->
+<div class="card">
+  <div class="card-title">Precios por Litro ($)</div>
+  <div class="precio-box">
+    <div>
+      <span>MAGNA</span>
+      <input type="number" step="0.01" id="precioMagna" value="22.99" oninput="calcular()" />
+    </div>
+    <div>
+      <span>PREMIUM</span>
+      <input type="number" step="0.01" id="precioPremium" value="27.39" oninput="calcular()" />
+    </div>
+    <div>
+      <span>DIESEL</span>
+      <input type="number" step="0.01" id="precioDiesel" value="26.99" oninput="calcular()" />
+    </div>
+  </div>
+</div>
+
+<!-- LECTURAS MAGNA -->
+<div class="card">
+  <div class="card-title">
+    <span><span class="badge-magna">MAGNA</span> Entrada / Final / Resta</span>
+    <span id="litrosMagnaHeader">0 L</span>
+  </div>
+  <table class="pos-table">
+    <thead>
+      <tr><th>Pos</th><th>Entrada</th><th>Final</th><th>Resta (L)</th></tr>
+    </thead>
+    <tbody id="tbodyMagna"></tbody>
+  </table>
+</div>
+
+<!-- LECTURAS PREMIUM -->
+<div class="card">
+  <div class="card-title">
+    <span><span class="badge-premium">PREMIUM</span> Entrada / Final / Resta</span>
+    <span id="litrosPremiumHeader">0 L</span>
+  </div>
+  <table class="pos-table">
+    <thead>
+      <tr><th>Pos</th><th>Entrada</th><th>Final</th><th>Resta (L)</th></tr>
+    </thead>
+    <tbody id="tbodyPremium"></tbody>
+  </table>
+</div>
+
+<!-- LECTURAS DIESEL -->
+<div class="card">
+  <div class="card-title">
+    <span><span class="badge-diesel">DIESEL</span> Entrada / Final / Resta</span>
+    <span id="litrosDieselHeader">0 L</span>
+  </div>
+  <table class="pos-table">
+    <thead>
+      <tr><th>Pos</th><th>Entrada</th><th>Final</th><th>Resta (L)</th></tr>
+    </thead>
+    <tbody id="tbodyDiesel"></tbody>
+  </table>
+</div>
+
+<!-- ACEITES -->
+<div class="card">
+  <div class="card-title">Aceites / Aditivos</div>
+  <div class="fila-form">
+    <label>Piezas vendidas</label>
+    <input type="number" id="aceitesPiezas" placeholder="0" oninput="calcular()" />
+  </div>
+  <div class="fila-form">
+    <label>Importe total aceites ($)</label>
+    <input type="number" step="0.01" id="aceitesImporte" placeholder="0.00" oninput="calcular()" />
+  </div>
+</div>
+
+<!-- SUMA POR NOMBRE -->
+<div class="card">
+  <div class="card-title">
+    <span>Suma por Concepto / Nombre</span>
+    <span id="totalConceptosBadge" style="color:#059669;">$0.00</span>
+  </div>
+
+  <div id="contenedorConceptos"></div>
+
+  <div class="nuevo-concepto-bar">
+    <input type="text" id="nuevoConceptoNombre" placeholder="Otro nombre (ej. Santander, Efecticard)..." onkeydown="if(event.key==='Enter') crearConceptoManual()" />
+    <button class="btn-crear-concepto" onclick="crearConceptoManual()">+ Nombre</button>
+  </div>
+</div>
+
+<!-- BAJA GENERAL -->
+<div class="card">
+  <div class="card-title">Baja General (Efectivo, Conceptos y Otros)</div>
+  <div class="fila-form"><label>Fajillas de Billetes ($)</label><input type="number" step="0.01" id="billetes" placeholder="0.00" oninput="calcular()" /></div>
+  <div class="fila-form"><label>Fajillas de Morralla ($)</label><input type="number" step="0.01" id="morralla" placeholder="0.00" oninput="calcular()" /></div>
+  <div class="fila-form"><label>Total Picos / Morrallita ($)</label><input type="number" step="0.01" id="picos" placeholder="0.00" oninput="calcular()" /></div>
+  <div class="fila-form">
+    <label>Suma por Nombres (Bancomer, Ticket Card ×2, Inbursa, Smart...)</label>
+    <input type="number" step="0.01" id="totalConceptosInput" value="0.00" readonly style="background:#d1fae5; color:#064e3b;" />
+  </div>
+  <div class="fila-form"><label>Créditos / Jarreo / Gastos ($)</label><input type="number" step="0.01" id="otros" placeholder="0.00" oninput="calcular()" /></div>
+</div>
+
+<!-- RESULTADO Y CUADRE -->
+<div class="card">
+  <div class="card-title">Resultado Final y Cuadre</div>
+  <div class="resumen-linea"><span>Magna (<span id="resLMagna">0</span> L)</span><strong id="resIMagna">$0.00</strong></div>
+  <div class="resumen-linea"><span>Premium (<span id="resLPremium">0</span> L)</span><strong id="resIPremium">$0.00</strong></div>
+  <div class="resumen-linea"><span>Diesel (<span id="resLDiesel">0</span> L)</span><strong id="resIDiesel">$0.00</strong></div>
+  <div class="resumen-linea"><span>Aceites (<span id="resPAceites">0</span> pzas)</span><strong id="resIAceites">$0.00</strong></div>
+  <div class="resumen-linea" style="background:#d1fae5; padding:8px; border-radius:6px;">
+    <span>TOTAL PRODUCTOS (Venta)</span>
+    <strong id="totalProductos">$0.00</strong>
+  </div>
+  <div id="desgloseConceptosResumen"></div>
+  <div class="resumen-linea" style="margin-top:6px;">
+    <span>Baja General / Subtotal Oficina</span>
+    <strong id="subtotalOficina">$0.00</strong>
+  </div>
+  <div class="resumen-linea" style="background:#d1fae5; padding:8px; border-radius:6px;">
+    <span>GRAN TOTAL ENTREGADO</span>
+    <strong id="granTotal">$0.00</strong>
+  </div>
+
+  <div id="estadoCuadre" class="estado-cuadre cuadre-ok">
+    Dicta entrada y final para obtener el resultado
+  </div>
+</div>
+
+<div class="btn-bar">
+  <button class="btn-limpiar" onclick="limpiarTodo()">Limpiar</button>
+  <button class="btn-leer" onclick="hablarResultado()">🔊 Resultado</button>
+  <button class="btn-copiar" onclick="copiarResumen()">Copiar</button>
+</div>
+
+<script>
+  const STORAGE_KEY = 'corte_es10663_verde_v1';
+  let modoDictado = 'entrada';
+
+  let conceptos = [
+    { id: 'bancomer', nombre: 'Bancomer', mult: 1, montos: [] },
+    { id: 'ticket_card', nombre: 'Ticket Card', mult: 2, montos: [] },
+    { id: 'inbursa', nombre: 'Inbursa', mult: 1, montos: [] },
+    { id: 'smart', nombre: 'Smart', mult: 1, montos: [] }
+  ];
+
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  function crearFilas(tbodyId, prefijo, cantidad) {
+    const tbody = document.getElementById(tbodyId);
+    for (let i = 1; i <= cantidad; i++) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="text-align:center; font-weight:800;">${i}</td>
+        <td><input type="number" step="0.1" id="${prefijo}_e_${i}" placeholder="Entrada" oninput="calcular()" /></td>
+        <td><input type="number" step="0.1" id="${prefijo}_r_${i}" placeholder="Final" oninput="calcular()" /></td>
+        <td class="pos-total" id="${prefijo}_t_${i}">0</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  }
+
+  crearFilas('tbodyMagna', 'm', 4);
+  crearFilas('tbodyPremium', 'p', 4);
+  crearFilas('tbodyDiesel', 'd', 2);
+
+  function setModoDictado(nuevoModo) {
+    modoDictado = nuevoModo;
+    const btnE = document.getElementById('btnModoEntrada');
+    const btnF = document.getElementById('btnModoFinal');
+    const log = document.getElementById('vozLog');
+
+    if (nuevoModo === 'entrada') {
+      btnE.className = 'btn-modo activo-entrada';
+      btnF.className = 'btn-modo';
+      log.innerHTML = 'Modo actual: <b>1️⃣ DICTADO DE ENTRADA</b>.';
+    } else {
+      btnE.className = 'btn-modo';
+      btnF.className = 'btn-modo activo-final';
+      log.innerHTML = 'Modo actual: <b>2️⃣ DICTADO FINAL + RESTA</b>.';
+    }
+  }
+
+  function subtotalConcepto(c) {
+    return +c.montos.reduce((acc, m) => acc + (m * c.mult), 0).toFixed(2);
+  }
+
+  function renderConceptos() {
+    const cont = document.getElementById('contenedorConceptos');
+    cont.innerHTML = '';
+    let totalGeneralConceptos = 0;
+
+    conceptos.forEach((c, cIdx) => {
+      const sub = subtotalConcepto(c);
+      totalGeneralConceptos = +(totalGeneralConceptos + sub).toFixed(2);
+
+      const box = document.createElement('div');
+      box.className = 'concepto-box';
+
+      const chipsHtml = c.montos.map((m, mIdx) => {
+        const calcVal = +(m * c.mult).toFixed(2);
+        const label = c.mult > 1 ? `$${m.toFixed(2)}×${c.mult}=$${calcVal.toFixed(2)}` : `$${calcVal.toFixed(2)}`;
+        return `<span class="chip-item">#${mIdx + 1}: ${label} <button onclick="quitarMontoConcepto(${cIdx}, ${mIdx})">✕</button></span>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="concepto-header">
+          <span>${c.nombre} ${c.mult > 1 ? `(×${c.mult})` : ''}</span>
+          <span style="color:#059669;">${formatoMoneda(sub)}</span>
+        </div>
+        <div class="concepto-row">
+          <input type="number" step="0.01" id="inp_conc_${c.id}" placeholder="Monto ($)" onkeydown="if(event.key==='Enter') agregarManualConcepto(${cIdx})" />
+          <button class="btn-sumar" onclick="agregarManualConcepto(${cIdx})">+ Sumar</button>
+          <button class="btn-quitar-ult" onclick="quitarUltimoConcepto(${cIdx})">Deshacer</button>
+        </div>
+        <div class="chips-wrap">${chipsHtml}</div>
+      `;
+      cont.appendChild(box);
+    });
+
+    document.getElementById('totalConceptosInput').value = totalGeneralConceptos.toFixed(2);
+    document.getElementById('totalConceptosBadge').textContent = formatoMoneda(totalGeneralConceptos);
+  }
+
+  function agregarMontoConcepto(cIdx, monto, hablarConf = false) {
+    const num = parseFloat(monto);
+    if (isNaN(num) || num <= 0) return false;
+    const c = conceptos[cIdx];
+    c.montos.push(+num.toFixed(2));
+    renderConceptos();
+    calcular();
+    if (hablarConf) {
+      const sub = subtotalConcepto(c);
+      const efect = +(num * c.mult).toFixed(2);
+      hablar(`${c.nombre}: ${efect} pesos. Total ${c.nombre}: ${sub.toFixed(2)}`);
+    }
+    return true;
+  }
+
+  function agregarManualConcepto(cIdx) {
+    const c = conceptos[cIdx];
+    const inp = document.getElementById(`inp_conc_${c.id}`);
+    if (agregarMontoConcepto(cIdx, inp.value, false)) {
+      inp.value = '';
+      inp.focus();
+    }
+  }
+
+  function quitarMontoConcepto(cIdx, mIdx) {
+    conceptos[cIdx].montos.splice(mIdx, 1);
+    renderConceptos();
+    calcular();
+  }
+
+  function quitarUltimoConcepto(cIdx, hablarConf = false) {
+    const c = conceptos[cIdx];
+    if (!c || c.montos.length === 0) return;
+    const quitado = c.montos.pop();
+    renderConceptos();
+    calcular();
+    if (hablarConf) hablar(`Quitado de ${c.nombre}: ${quitado}`);
+  }
+
+  function crearConceptoManual(nombreRaw = null, hablarConf = false) {
+    const inp = document.getElementById('nuevoConceptoNombre');
+    const nombre = (nombreRaw || inp.value || '').trim();
+    if (!nombre) return false;
+    const id = nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_');
+    if (conceptos.some(x => x.id === id)) return false;
+
+    const esTicket = id.includes('ticket');
+    conceptos.push({ id, nombre, mult: esTicket ? 2 : 1, montos: [] });
+    if (!nombreRaw) inp.value = '';
+    renderConceptos();
+    guardarEstado();
+    if (hablarConf) hablar(`Agregado concepto ${nombre}`);
+    return true;
+  }
+
+  function sumarProducto(prefijo, cantidad) {
+    let totalLitros = 0;
+    for (let i = 1; i <= cantidad; i++) {
+      const entrada = parseFloat(document.getElementById(`${prefijo}_e_${i}`).value);
+      const finalLect = parseFloat(document.getElementById(`${prefijo}_r_${i}`).value);
+      let resta = 0;
+      if (!isNaN(entrada) && !isNaN(finalLect) && finalLect > 0) {
+        resta = Math.abs(+(entrada - finalLect).toFixed(2));
+      }
+      document.getElementById(`${prefijo}_t_${i}`).textContent = resta;
+      totalLitros += resta;
+    }
+    return +totalLitros.toFixed(2);
+  }
+
+  function formatoMoneda(num) {
+    return '$' + num.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function guardarEstado() {
+    const data = {
+      isla: document.getElementById('isla').value,
+      turno: document.getElementById('turno').value,
+      fecha: document.getElementById('fecha').value,
+      conceptos,
+      valores: {}
+    };
+    document.querySelectorAll('input').forEach(inp => {
+      if (!inp.id.startsWith('inp_conc_') && inp.id !== 'nuevoConceptoNombre' && inp.id !== 'totalConceptosInput') {
+        data.valores[inp.id] = inp.value;
+      }
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function cargarEstado() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      if (data.isla) document.getElementById('isla').value = data.isla;
+      if (data.turno) document.getElementById('turno').value = data.turno;
+      if (data.fecha) document.getElementById('fecha').value = data.fecha;
+      if (Array.isArray(data.conceptos) && data.conceptos.length > 0) {
+        conceptos = data.conceptos;
+      }
+      renderConceptos();
+      if (data.valores) {
+        Object.entries(data.valores).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el && val !== '') el.value = val;
+        });
+      }
+    } catch (e) {}
+  }
+
+  function calcular() {
+    const lMagna = sumarProducto('m', 4);
+    const lPremium = sumarProducto('p', 4);
+    const lDiesel = sumarProducto('d', 2);
+
+    const pMagna = parseFloat(document.getElementById('precioMagna').value) || 0;
+    const pPremium = parseFloat(document.getElementById('precioPremium').value) || 0;
+    const pDiesel = parseFloat(document.getElementById('precioDiesel').value) || 0;
+
+    const iMagna = +(lMagna * pMagna).toFixed(2);
+    const iPremium = +(lPremium * pPremium).toFixed(2);
+    const iDiesel = +(lDiesel * pDiesel).toFixed(2);
+
+    const pzasAceites = parseInt(document.getElementById('aceitesPiezas').value) || 0;
+    const iAceites = +(parseFloat(document.getElementById('aceitesImporte').value) || 0).toFixed(2);
+
+    const totalVenta = +(iMagna + iPremium + iDiesel + iAceites).toFixed(2);
+
+    const billetes = parseFloat(document.getElementById('billetes').value) || 0;
+    const morralla = parseFloat(document.getElementById('morralla').value) || 0;
+    const picos = parseFloat(document.getElementById('picos').value) || 0;
+    const totalConceptos = parseFloat(document.getElementById('totalConceptosInput').value) || 0;
+    const otros = parseFloat(document.getElementById('otros').value) || 0;
+
+    const subOficina = +(picos + totalConceptos + otros).toFixed(2);
+    const granTotal = +(billetes + morralla + subOficina).toFixed(2);
+
+    document.getElementById('litrosMagnaHeader').textContent = `${lMagna} L`;
+    document.getElementById('litrosPremiumHeader').textContent = `${lPremium} L`;
+    document.getElementById('litrosDieselHeader').textContent = `${lDiesel} L`;
+
+    document.getElementById('resLMagna').textContent = lMagna;
+    document.getElementById('resLPremium').textContent = lPremium;
+    document.getElementById('resLDiesel').textContent = lDiesel;
+    document.getElementById('resPAceites').textContent = pzasAceites;
+
+    document.getElementById('resIMagna').textContent = formatoMoneda(iMagna);
+    document.getElementById('resIPremium').textContent = formatoMoneda(iPremium);
+    document.getElementById('resIDiesel').textContent = formatoMoneda(iDiesel);
+    document.getElementById('resIAceites').textContent = formatoMoneda(iAceites);
+
+    document.getElementById('totalProductos').textContent = formatoMoneda(totalVenta);
+
+    const desgloseDiv = document.getElementById('desgloseConceptosResumen');
+    desgloseDiv.innerHTML = conceptos
+      .filter(c => subtotalConcepto(c) > 0)
+      .map(c => `<div class="resumen-linea"><span>${c.nombre} (${c.montos.length})</span><strong>${formatoMoneda(subtotalConcepto(c))}</strong></div>`)
+      .join('');
+
+    document.getElementById('subtotalOficina').textContent = formatoMoneda(subOficina);
+    document.getElementById('granTotal').textContent = formatoMoneda(granTotal);
+
+    const dif = +(granTotal - totalVenta).toFixed(2);
+    const box = document.getElementById('estadoCuadre');
+
+    if (totalVenta === 0 && granTotal === 0) {
+      box.className = 'estado-cuadre cuadre-ok';
+      box.textContent = 'Dicta entrada y final para obtener el resultado';
+    } else if (dif === 0) {
+      box.className = 'estado-cuadre cuadre-ok';
+      box.textContent = '¡CORTE CUADRADO EXACTO! ($0.00)';
+    } else if (Math.abs(dif) < 1) {
+      box.className = 'estado-cuadre cuadre-centavos';
+      box.textContent = `PASA POR CENTAVOS: ${dif > 0 ? '+' : ''}${formatoMoneda(dif)}`;
+    } else {
+      box.className = 'estado-cuadre cuadre-error';
+      box.textContent = `DESCUADRE: ${dif > 0 ? 'Sobra +' : 'Falta '}${formatoMoneda(dif)}`;
+    }
+
+    guardarEstado();
+  }
+
+  let reconocimiento = null;
+  let escuchando = false;
+
+  function resaltarCampo(id, valor) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = valor;
+    el.classList.add('resaltado');
+    setTimeout(() => el.classList.remove('resaltado'), 1800);
+  }
+
+  function hablar(texto) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(texto);
+    msg.lang = 'es-MX';
+    msg.rate = 1.05;
+    window.speechSynthesis.speak(msg);
+  }
+
+  function hablarResultado() {
+    const venta = document.getElementById('totalProductos').textContent;
+    const baja = document.getElementById('subtotalOficina').textContent;
+    const entregado = document.getElementById('granTotal').textContent;
+    const estado = document.getElementById('estadoCuadre').textContent;
+    hablar(`Resultado final. Venta total: ${venta}. Baja general: ${baja}. Gran total: ${entregado}. ${estado}`);
+  }
+
+  function normalizarTexto(frase) {
+    return frase
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/,/g, '')
+      .replace(/\buno\b/g, '1')
+      .replace(/\bdos\b/g, '2')
+      .replace(/\btres\b/g, '3')
+      .replace(/\bcuatro\b/g, '4')
+      .replace(/\bpunto\b/g, '.')
+      .replace(/\bcon\b/g, '.');
+  }
+
+  function procesarComandoVoz(textoOriginal) {
+    const txt = normalizarTexto(textoOriginal);
+    const log = document.getElementById('vozLog');
+    log.innerHTML = `🗣️ Escuché: <b>"${textoOriginal}"</b>`;
+
+    if (txt.includes('resultado') || (txt.includes('final') && !txt.includes('magna') && !txt.includes('premium') && !txt.includes('diesel'))) {
+      setModoDictado('final');
+      hablarResultado();
+      return;
+    }
+
+    if (txt.includes('modo entrada') || txt.includes('dictado entrada')) {
+      setModoDictado('entrada');
+      hablar('Cambiado a dictado de entrada');
+      return;
+    }
+    if (txt.includes('modo final') || txt.includes('dictado final') || txt.includes('salida')) {
+      setModoDictado('final');
+      hablar('Cambiado a dictado final con resta');
+      return;
+    }
+
+    const numMatch = txt.match(/(\d+(?:\.\d+)?)/);
+    if (numMatch) {
+      const monto = numMatch[1];
+      for (let i = 0; i < conceptos.length; i++) {
+        const nomNorm = normalizarTexto(conceptos[i].nombre);
+        if (txt.includes(nomNorm)) {
+          if (txt.includes('quita') || txt.includes('borrar')) {
+            quitarUltimoConcepto(i, true);
+          } else {
+            agregarMontoConcepto(i, monto, true);
+          }
+          return;
+        }
+      }
+    }
+
+    let pref = null;
+    if (txt.includes('magna')) pref = 'm';
+    else if (txt.includes('premium')) pref = 'p';
+    else if (txt.includes('diesel')) pref = 'd';
+
+    if (pref) {
+      const posMatch = txt.match(/posicion\s*(\d)/);
+      const pos = posMatch ? parseInt(posMatch[1]) : 1;
+      const sinPos = txt.replace(/posicion\s*\d/, '');
+      const lecMatch = sinPos.match(/(\d+(?:\.\d+)?)/);
+
+      if (lecMatch) {
+        const lectura = lecMatch[1];
+        let fase = modoDictado;
+        if (/\bentrada\b|\binicial\b/.test(txt)) fase = 'entrada';
+        else if (/\bfinal\b|\bsalida\b|\brecibi\b/.test(txt)) fase = 'final';
+
+        if (fase === 'entrada') {
+          resaltarCampo(`${pref}_e_${pos}`, lectura);
+          calcular();
+          hablar(`Entrada posición ${pos}: ${lectura}`);
+        } else {
+          resaltarCampo(`${pref}_r_${pos}`, lectura);
+          calcular();
+          const restaTxt = document.getElementById(`${pref}_t_${pos}`).textContent;
+          hablar(`Final ${lectura}, resta ${restaTxt}`);
+        }
+        return;
+      }
+    }
+
+    if (numMatch) {
+      const val = numMatch[1];
+      if (txt.includes('billete')) { resaltarCampo('billetes', val); calcular(); hablar(`Billetes ${val}`); return; }
+      if (txt.includes('morralla')) { resaltarCampo('morralla', val); calcular(); hablar(`Morralla ${val}`); return; }
+      if (txt.includes('pico')) { resaltarCampo('picos', val); calcular(); hablar(`Picos ${val}`); return; }
+      if (txt.includes('credito') || txt.includes('jarreo') || txt.includes('gasto')) { resaltarCampo('otros', val); calcular(); hablar(`Otros ${val}`); return; }
+      if (txt.includes('aceite')) {
+        const nums = txt.match(/\d+(?:\.\d+)?/g);
+        if (nums && nums.length >= 2) {
+          resaltarCampo('aceitesPiezas', nums[0]);
+          resaltarCampo('aceitesImporte', nums[1]);
+        } else {
+          resaltarCampo('aceitesImporte', val);
+        }
+        calcular();
+        hablar(`Aceites guardado`);
+        return;
+      }
+    }
+
+    log.innerHTML += `<br><span style="color:#6ee7b7;">⚠️ No lo ubiqué. Di ej: "Bancomer 500" o "Ticket card 100"</span>`;
+  }
+
+  function alternarVoz() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert('Usa Google Chrome en Android para dictar por voz.');
+      return;
+    }
+
+    const btn = document.getElementById('btnMic');
+    if (escuchando && reconocimiento) {
+      reconocimiento.stop();
+      return;
+    }
+
+    reconocimiento = new SpeechRecognition();
+    reconocimiento.lang = 'es-MX';
+    reconocimiento.continuous = true;
+    reconocimiento.interimResults = false;
+
+    reconocimiento.onstart = () => {
+      escuchando = true;
+      btn.classList.add('escuchando');
+      btn.textContent = '⏹️ Detener Dictado';
+    };
+
+    reconocimiento.onresult = (event) => {
+      const ultimo = event.results[event.results.length - 1];
+      if (ultimo.isFinal) {
+        procesarComandoVoz(ultimo[0].transcript.trim());
+      }
+    };
+
+    reconocimiento.onerror = (e) => {
+      document.getElementById('vozLog').textContent = 'Error de micrófono: ' + e.error;
+    };
+
+    reconocimiento.onend = () => {
+      escuchando = false;
+      btn.classList.remove('escuchando');
+      btn.textContent = '🎙️ Iniciar Dictado';
+    };
+
+    reconocimiento.start();
+  }
+
+  function limpiarTodo() {
+    if (!confirm('¿Borrar todo el corte actual para empezar uno nuevo?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    conceptos.forEach(c => { c.montos = []; });
+    renderConceptos();
+    document.querySelectorAll('input[type="number"]').forEach(inp => {
+      if (!inp.id.startsWith('precio') && !inp.id.startsWith('inp_conc_') && inp.id !== 'totalConceptosInput') {
+        inp.value = '';
+      }
+    });
+    calcular();
+  }
+
+  function copiarResumen() {
+    const isla = document.getElementById('isla').value;
+    const turno = document.getElementById('turno').value;
+    const fecha = document.getElementById('fecha').value;
+    const lineasConceptos = conceptos
+      .filter(c => subtotalConcepto(c) > 0)
+      .map(c => `${c.nombre}: ${formatoMoneda(subtotalConcepto(c))} (${c.montos.length})`)
+      .join(' | ');
+
+    const texto = `CORTE E.S. 10663 | Isla ${isla} | Turno ${turno} | ${fecha}\n` +
+      `Magna: ${document.getElementById('resLMagna').textContent} L (${document.getElementById('resIMagna').textContent})\n` +
+      `Premium: ${document.getElementById('resLPremium').textContent} L (${document.getElementById('resIPremium').textContent})\n` +
+      `Diesel: ${document.getElementById('resLDiesel').textContent} L (${document.getElementById('resIDiesel').textContent})\n` +
+      `Aceites: ${document.getElementById('resIAceites').textContent}\n` +
+      `Total Venta: ${document.getElementById('totalProductos').textContent}\n` +
+      (lineasConceptos ? `Conceptos: ${lineasConceptos}\n` : '') +
+      `Baja General: ${document.getElementById('subtotalOficina').textContent}\n` +
+      `Gran Total: ${document.getElementById('granTotal').textContent}\n` +
+      `Estado: ${document.getElementById('estadoCuadre').textContent}`;
+    navigator.clipboard.writeText(texto);
+    alert('Resumen copiado.');
+  }
+
+  renderConceptos();
+  cargarEstado();
+  calcular();
+</script>
+
+</body>
+</html>
